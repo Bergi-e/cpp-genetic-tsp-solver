@@ -1,5 +1,8 @@
-//Name: 
-//Student# : 
+//Name 1: Jayden Bergstrome
+//Student#1: A01434566
+
+//Name 2:
+//Student#2:
 
 #include <iostream>
 
