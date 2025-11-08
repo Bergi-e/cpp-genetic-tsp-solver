@@ -5,4 +5,5 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -pedantic")
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(assignment2template main.cpp
-        City.hpp)
+        City.hpp
+        City.cpp)

@@ -55,6 +55,12 @@ build CMakeFiles/assignment2template.dir/main.cpp.obj: CXX_COMPILER__assignment2
   OBJECT_DIR = CMakeFiles\assignment2template.dir
   OBJECT_FILE_DIR = CMakeFiles\assignment2template.dir
 
+build CMakeFiles/assignment2template.dir/City.cpp.obj: CXX_COMPILER__assignment2template_unscanned_Debug C$:/Users/balta/CLionProjects/assignment-2-jayden-baltaj/City.cpp || cmake_object_order_depends_target_assignment2template
+  DEP_FILE = CMakeFiles\assignment2template.dir\City.cpp.obj.d
+  FLAGS = -Wall -Wextra -pedantic -g -std=gnu++20 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\assignment2template.dir
+  OBJECT_FILE_DIR = CMakeFiles\assignment2template.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target assignment2template
@@ -63,7 +69,7 @@ build CMakeFiles/assignment2template.dir/main.cpp.obj: CXX_COMPILER__assignment2
 #############################################
 # Link the executable assignment2template.exe
 
-build assignment2template.exe: CXX_EXECUTABLE_LINKER__assignment2template_Debug CMakeFiles/assignment2template.dir/main.cpp.obj
+build assignment2template.exe: CXX_EXECUTABLE_LINKER__assignment2template_Debug CMakeFiles/assignment2template.dir/main.cpp.obj CMakeFiles/assignment2template.dir/City.cpp.obj
   FLAGS = -Wall -Wextra -pedantic -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\assignment2template.dir
