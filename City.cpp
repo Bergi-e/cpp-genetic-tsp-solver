@@ -19,3 +19,48 @@ City::City(std::string name, double x, double y)
     : name(std::move(name)), x(x), y(y) {
 
 }
+
+
+// Implementation of the getter methods
+
+
+/**
+ * Gets the name of the city
+ * @return A constant reference to the city's name
+ */
+const std::string& City::getName() const {
+    return this->name;
+}
+
+/**
+ * Gets the x-coordinate of the city
+ * @return The city's x-coordinate
+ */
+double City::getX() const {
+    return this->x;
+}
+
+/**
+ * Gets the y-coordinate of the city
+ * @return The city's y-coordinate
+ */
+double City::getY() const {
+    return this->y;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
