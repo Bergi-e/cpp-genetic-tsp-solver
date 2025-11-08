@@ -18,6 +18,43 @@
  */
 class City {
 
+public:
+
+    /**
+     * Parameterized constructor for a City.
+     * @param name The name of the city
+     * @param x The x-coordinate of the city (in the range [0, 1000]).
+     * @param y The y-coordinate of the city (in the range [0, 1000]).
+     */
+    City(std::string name, double x, double y);
+
+    /**
+     * Gets the name of the city
+     * @return Constant reference to city's name
+     */
+    const std::string& getName() const;
+
+    /**
+     * Gets the x-coordinate of the city
+     * @return  The city's x-coordinate
+     */
+    double getX() const;
+
+    /**
+     *  Gets the y-coordinate of the city
+     * @return The city's y-coordinate
+     */
+    double getY() const;
+
+    /**
+     * Calculates the Euclidean distance to another city.
+     * The distance formula is sqrt((x2 - x1)^2 + (y2 - y1)^2).
+     * @param otherCity The other city to which the distance is calculated.
+     * @return The calculated distance as a double.
+     */
+    double getDistanceTo(const City& otherCity) const;
+
+
 
 
 
