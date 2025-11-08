@@ -49,6 +49,23 @@ double City::getY() const {
 }
 
 
+// All the public methods
+
+
+/**
+ * Calculates the Euclidean distance to another city.
+ * The distance formula is sqrt((x2 - x1)^2 + (y2 - y1)^2).
+ * @param otherCity The other city to which the distance is calculated.
+ * @return The calculated distance as a double.
+ */
+double City::getDistanceTo(const City& otherCity) const {
+    // calculating the difference between x and y cords
+    double deltaX = this->x - otherCity.x;
+    double deltaY = this->y - otherCity.y;
+
+    // Squaring the differences and adding them up, then putting them under a square root
+    return std::sqrt(std::pow(deltaX,2) + std::pow(deltaY,2));
+}
 
 
 
