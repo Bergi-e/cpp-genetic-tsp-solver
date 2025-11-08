@@ -69,6 +69,21 @@ double City::getDistanceTo(const City& otherCity) const {
 
 
 
+/**
+ * Overloads the << operator for easy printing of a City object.
+ * Friend Function
+ * @param os The output stream .
+ * @param city The City object to output.
+ * @return A reference to the output stream.
+ */
+    std::ostream& operator<<(std::ostream& os, const City& city) {
+    // formatting output to show city's name
+    os << city.name;
+
+    return os;
+}
+
+
 
 
 
