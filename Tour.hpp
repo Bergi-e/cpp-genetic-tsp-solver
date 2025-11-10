@@ -96,6 +96,15 @@ public:
      */
     void shuffleCities();
 
+    /**
+     * Overloads the << operator to print a Tour
+     * Format: CityA->CityB-> .... ->CityA
+     * @param os The output stream
+     * @param tour The Tour object to output
+     * @return A reference to the output stream
+     */
+    friend std::ostream& operator<<(std::ostream& os, const Tour& tour);
+
 
 
 
