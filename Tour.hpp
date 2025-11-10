@@ -53,6 +53,48 @@ public:
      */
     int getTourSize();
 
+    /**
+     * Adds a pointer to a city to the end of the Tour
+     * @param city A pointer to the city object that is added to the Tour
+     */
+    void addCity(City* city);
+
+    /**
+     * Gets the city at the specific index of the tour
+     * @param index Position of the city that is retreived
+     * @return A pointer to the city at that index
+     */
+    City* getCity(int index) const;
+
+    /**
+     * Sets the city at the index
+     * replaces the old city at that index
+     * @param index The position that is modified
+     * @param city A pointer to the new city that will be replacing the old city
+     */
+    void setCity(int index, City* city);
+
+    /**
+     * Checks if a city is already in the tour
+     * @param city A pointer to the city to check
+     * @return True if the city is found in the Tour, otherwise false
+     */
+    bool containsCity(const City* city) const;
+
+    /**
+     * Calculates the total distance and fitness of the Tour
+     * Iterates through ordered list of Cities
+     * Sums distance from one city to the next
+     * Fitness is calculated as 1 / totalDistance
+     */
+    void calculateDistanceAndFitness();
+
+    /**
+     * Randomly shuffles the order of cities in the Tour
+     * Uses c++ standard library's shuffle algorithm to do this
+     * Called by the constructor that has the master list of cities (second constructor)
+     */
+    void shuffleCities();
 
 
 
