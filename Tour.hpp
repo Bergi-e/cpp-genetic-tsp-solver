@@ -35,6 +35,27 @@ public:
     Tour(std::vector<City*>& masterCityList);
 
 
+    /**
+     * Gets the fitness score of the Tour
+     * @return the fitness score as a double
+    */
+    double getFitness();
+
+    /**
+     * Gets the total distance of the tour
+     * @return Total distance of the tour as a double
+     */
+    double getTotalDistance();
+
+    /**
+     * Gets the number of cities in the Tour
+     * @return The number of cities as an int in the tour
+     */
+    int getTourSize();
+
+
+
+
 
 
 
