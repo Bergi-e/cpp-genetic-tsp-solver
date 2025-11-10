@@ -105,10 +105,17 @@ public:
      */
     friend std::ostream& operator<<(std::ostream& os, const Tour& tour);
 
+// private section
+private:
+    // List of pointers to the cities
+    // Order of these pointers represent the route of the tour
+    std::vector<City*> tourCities;
 
+    // calculated fitness of this tour
+    double fitness;
 
-
-
+    // round trip distance for this tour
+    double totalDistance;
 
 
 };
