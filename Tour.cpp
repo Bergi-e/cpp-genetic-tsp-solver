@@ -157,8 +157,20 @@ void Tour::calculateDistanceAndFitness() {
 
 }
 
+/**
+ * Randomly shuffles the order of the cities in the Tour
+ */
+void Tour::shuffleCities() {
+    // creating a random device to seed the pseudo-random number generator
+    std::random_device rd;
 
+    // creating the pseudo-random number generator
+    // seeding it with a random device
+    std::mt19937 g(rd());
 
+    // shuffle the vector in place using the generator
+    std::shuffle(tourCities.begin(), tourCities.end(), g);
+}
 
 
 
