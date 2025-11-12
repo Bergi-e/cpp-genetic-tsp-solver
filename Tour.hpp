@@ -39,19 +39,19 @@ public:
      * Gets the fitness score of the Tour
      * @return the fitness score as a double
     */
-    double getFitness();
+    double getFitness() const;
 
     /**
      * Gets the total distance of the tour
      * @return Total distance of the tour as a double
      */
-    double getTotalDistance();
+    double getTotalDistance() const;
 
     /**
      * Gets the number of cities in the Tour
      * @return The number of cities as an int in the tour
      */
-    int getTourSize();
+    int getTourSize() const;
 
     /**
      * Adds a pointer to a city to the end of the Tour

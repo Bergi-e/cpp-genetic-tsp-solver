@@ -50,6 +50,39 @@ Tour::Tour(std::vector<City*>& masterCityList)
     // * these two methods logic still needs to be added into this file *
 }
 
+        // getters
+
+/**
+ * Gets the fitness score of the Tour
+ * @return The fitness as a double
+ */
+double Tour::getFitness() const {
+    return this->fitness;
+}
+
+/**
+ * Gets the total distance of the Tour
+ * @return the total distance as a double
+ */
+double Tour::getTotalDistance() const {
+    return this->totalDistance;
+}
+
+/**
+ * Gets the number of cities currently in the Tour
+ * @return The size of the Tour as an int
+ */
+int Tour::getTourSize() const {
+    return static_cast<int>(this->tourCities.size());
+}
+
+
+
+
+
+
+
+
 
 
 
