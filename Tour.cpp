@@ -108,10 +108,54 @@ void Tour::setCity(int index, City* city) {
     this->tourCities.at(index) = city;
 }
 
+/**
+ * Checks if a city is already in the Tour
+ * Prevents duplicates in crossover algorithm
+ * @param city A pointer to the city to check for
+ * @return True if the city is found in the Tour, otherwise false
+ */
+bool Tour::containsCity(const City* city) const {
+    return std::find(tourCities.begin(), tourCities.end(), city) != tourCities.end();
 
+}
 
+/**
+ * Calculates the total distance and fitness for the Tour
+ */
+void Tour::calculateDistanceAndFitness() {
+    // if the Tour is empty or has only one city, distance is 0
+    if (tourCities.empty() || tourCities.size() ==1) {
+        this->totalDistance = 0.0;
+        this->fitness = 0.0;
+        return;
+    }
 
+    // setting a variable for current total distance of the Tour
+    double currentTotalDistance = 0.0;
 
+    // looping through all the cities in the tour
+    for (size_t i = 0; i < tourCities.size()-1; ++i) {
+        // adding distance from current city to the next city
+        currentTotalDistance += tourCities[i]->getDistanceTo(*tourCities[i + 1]);
+    }
+
+    // add the distance from the last city back to the first city
+    currentTotalDistance += tourCities.back()->getDistanceTo(*tourCities.front());
+
+    // see the totalDistance
+    this->totalDistance = currentTotalDistance;
+
+    // calculating the fitness score
+    // it is inverse of the distance
+
+    // making sure distance is > 0
+    if (this->totalDistance > 0) {
+        this->fitness = 1.0 / totalDistance;
+    } else {
+        this->fitness = 0.0;
+    }
+
+}
 
 
 
