@@ -1,8 +1,8 @@
 //Name 1: Jayden Bergstrome
 //Student#1: A01434566
 
-//Name 2:
-//Student#2:
+//Name 2: Baltaj Bhandal
+//Student#2: A01411132
 
 #include <iostream>
 
