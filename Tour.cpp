@@ -77,6 +77,39 @@ int Tour::getTourSize() const {
 }
 
 
+// public methods
+
+
+/**
+ * Adds a pointer to a city to the end of the Tour
+ * Used for building a child Tour during crossover
+ * @param city The pointer referencing a city to be added
+ */
+void Tour::addCity(City* city) {
+    this->tourCities.push_back(city);
+}
+
+/**
+ * Gets the city at the specific index of the tour
+ * @param index The position of the city the method will retreive
+ * @return A pointer to the city at that index
+ */
+City* Tour::getCity(int index) const {
+    return this->tourCities.at(index);
+}
+
+/**
+ * Sets the city at the index chosen
+ * Replaces the city at the index with the new city parameter
+ * @param index index of the position to change
+ * @param city A pointer to the new City to place at the index
+ */
+void Tour::setCity(int index, City* city) {
+    this->tourCities.at(index) = city;
+}
+
+
+
 
 
 
