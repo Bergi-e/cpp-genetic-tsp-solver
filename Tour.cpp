@@ -172,6 +172,41 @@ void Tour::shuffleCities() {
     std::shuffle(tourCities.begin(), tourCities.end(), g);
 }
 
+// friend function
+/**
+ * Overloads the << operator for printing of Tour
+ * Prints the total distance and path
+ * @param os the output stream
+ * @param tour the Tour object to print
+ * @return a reference to the output stream
+ */
+std::ostream& operator<<(std::ostream& os, const Tour& tour) {
+    // setting precision for floating point value totalDistance
+    os << "Distance: " << std::fixed << std::setprecision(2) << tour.totalDistance;
+
+    // only printing the path if there are actually cities in the TOur
+    if (!tour.tourCities.empty()) {
+        os << "       (";
+
+        for (size_t i = 0; i < tour.tourCities.size(); ++i) {
+            os << *(tour.tourCities[i]) << "->";
+        }
+
+        // printing the starting city again to show the loop
+        os << *(tour.tourCities.front()) << ")";
+    }
+
+    // resetting ostream flags to default
+    os.unsetf(std::ios_base::floatfield);
+    // reset the precesion to default
+    os << std::setprecision(6);
+
+
+    return os;
+    }
+
+
+
 
 
 
