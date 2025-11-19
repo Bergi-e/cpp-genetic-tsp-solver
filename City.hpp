@@ -9,6 +9,8 @@
 #include <cmath>
 #include <iostream>
 
+using namespace std;
+
 /**
  * This file defines the City class
  * Represents a single location in the Traveling Salesman Problem
@@ -26,13 +28,13 @@ public:
      * @param x The x-coordinate of the city (in the range [0, 1000]).
      * @param y The y-coordinate of the city (in the range [0, 1000]).
      */
-    City(std::string name, double x, double y);
+    City(string name, double x, double y);
 
     /**
      * Gets the name of the city
      * @return Constant reference to city's name
      */
-    const std::string& getName() const;
+    const string& getName() const;
 
     /**
      * Gets the x-coordinate of the city
@@ -60,13 +62,13 @@ public:
      * @param city The City object to output.
      * @return A reference to the output stream.
      */
-    friend std::ostream& operator<<(std::ostream& os, const City& city);
+    friend ostream& operator<<(ostream& os, const City& city);
 
 
 private:
 
     // the city's name
-    std::string name;
+    string name;
 
     // the city's x-coordinate
     double x;

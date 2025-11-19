@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <random>
 
+using namespace std;
+
 /**
  * This file provides definitions for methods in Tour header file
  * Includes constructors, getters
@@ -38,7 +40,7 @@ Tour::Tour() : fitness(0.0), totalDistance(0.0) {
  * Shuffles them and calculates initial distance and fitness
  * @param masterCityList A reference to the main vector containing pointers to all cities in the simulation
  */
-Tour::Tour(std::vector<City*>& masterCityList)
+Tour::Tour(vector<City*>& masterCityList)
     : tourCities(masterCityList), fitness(0.0), totalDistance(0.0) {
 
     // Shuffling the cities to create a random route.
@@ -115,7 +117,7 @@ void Tour::setCity(int index, City* city) {
  * @return True if the city is found in the Tour, otherwise false
  */
 bool Tour::containsCity(const City* city) const {
-    return std::find(tourCities.begin(), tourCities.end(), city) != tourCities.end();
+    return find(tourCities.begin(), tourCities.end(), city) != tourCities.end();
 
 }
 
@@ -162,14 +164,14 @@ void Tour::calculateDistanceAndFitness() {
  */
 void Tour::shuffleCities() {
     // creating a random device to seed the pseudo-random number generator
-    std::random_device rd;
+    random_device rd;
 
     // creating the pseudo-random number generator
     // seeding it with a random device
-    std::mt19937 g(rd());
+    mt19937 g(rd());
 
     // shuffle the vector in place using the generator
-    std::shuffle(tourCities.begin(), tourCities.end(), g);
+    shuffle(tourCities.begin(), tourCities.end(), g);
 }
 
 // friend function
@@ -180,9 +182,9 @@ void Tour::shuffleCities() {
  * @param tour the Tour object to print
  * @return a reference to the output stream
  */
-std::ostream& operator<<(std::ostream& os, const Tour& tour) {
+ostream& operator<<(ostream& os, const Tour& tour) {
     // setting precision for floating point value totalDistance
-    os << "Distance: " << std::fixed << std::setprecision(2) << tour.totalDistance;
+    os << "Distance: " << fixed << setprecision(2) << tour.totalDistance;
 
     // only printing the path if there are actually cities in the TOur
     if (!tour.tourCities.empty()) {
@@ -197,9 +199,9 @@ std::ostream& operator<<(std::ostream& os, const Tour& tour) {
     }
 
     // resetting ostream flags to default
-    os.unsetf(std::ios_base::floatfield);
+    os.unsetf(ios_base::floatfield);
     // reset the precesion to default
-    os << std::setprecision(6);
+    os << setprecision(6);
 
 
     return os;
