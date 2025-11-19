@@ -1,3 +1,0 @@
-C:/Users/balta/CLionProjects/assignment-2-jayden-baltaj/cmake-build-debug/CMakeFiles/assignment2template.dir
-C:/Users/balta/CLionProjects/assignment-2-jayden-baltaj/cmake-build-debug/CMakeFiles/edit_cache.dir
-C:/Users/balta/CLionProjects/assignment-2-jayden-baltaj/cmake-build-debug/CMakeFiles/rebuild_cache.dir
