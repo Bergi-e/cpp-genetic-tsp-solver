@@ -4,6 +4,8 @@
 
 #include "City.hpp"
 
+using namespace std;
+
 /**
  * This file contains definitions of methods declared in City.hpp
  * Includes constructor, getter methods and city properties
@@ -15,8 +17,8 @@
  * initializes the city's name, x-cord and y-cord
  * Initializer list used for efficient member initialization
 */
-City::City(std::string name, double x, double y)
-    : name(std::move(name)), x(x), y(y) {
+City::City(string name, double x, double y)
+    : name(move(name)), x(x), y(y) {
 
 }
 
@@ -28,7 +30,7 @@ City::City(std::string name, double x, double y)
  * Gets the name of the city
  * @return A constant reference to the city's name
  */
-const std::string& City::getName() const {
+const string& City::getName() const {
     return this->name;
 }
 
@@ -64,7 +66,7 @@ double City::getDistanceTo(const City& otherCity) const {
     double deltaY = this->y - otherCity.y;
 
     // Squaring the differences and adding them up, then putting them under a square root
-    return std::sqrt(std::pow(deltaX,2) + std::pow(deltaY,2));
+    return sqrt(pow(deltaX,2) + pow(deltaY,2));
 }
 
 
@@ -76,7 +78,7 @@ double City::getDistanceTo(const City& otherCity) const {
  * @param city The City object to output.
  * @return A reference to the output stream.
  */
-    std::ostream& operator<<(std::ostream& os, const City& city) {
+    std::ostream& operator<<(ostream& os, const City& city) {
     // formatting output to show city's name
     os << city.name;
 

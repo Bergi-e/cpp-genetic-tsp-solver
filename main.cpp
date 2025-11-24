@@ -6,7 +6,9 @@
 
 #include <iostream>
 
+using namespace std;
+
 int main() {
-    std::cout << "Assignment 2, Hello, World!" << std::endl;
+    cout << "Assignment 2, Hello, World!" << endl;
     return 0;
 }

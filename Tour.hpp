@@ -11,6 +11,8 @@
 
 #include "City.hpp"
 
+using namespace std;
+
 /**
  * This file defines the tour class
  * It represents a potential route in the Travelling Salesman problem
@@ -32,7 +34,7 @@ public:
      * Then shuffles the order randomly
      * @param masterCityList Reference to the vector containing pointers to all the cities
      */
-    Tour(std::vector<City*>& masterCityList);
+    Tour(vector<City*>& masterCityList);
 
 
     /**
@@ -103,13 +105,13 @@ public:
      * @param tour The Tour object to output
      * @return A reference to the output stream
      */
-    friend std::ostream& operator<<(std::ostream& os, const Tour& tour);
+    friend ostream& operator<<(ostream& os, const Tour& tour);
 
 // private section
 private:
     // List of pointers to the cities
     // Order of these pointers represent the route of the tour
-    std::vector<City*> tourCities;
+    vector<City*> tourCities;
 
     // calculated fitness of this tour
     double fitness;

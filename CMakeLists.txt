@@ -8,4 +8,6 @@ add_executable(assignment2template main.cpp
         City.hpp
         City.cpp
         Tour.hpp
-        Tour.cpp)
+        Tour.cpp
+        Population.cpp
+        Population.hpp)
