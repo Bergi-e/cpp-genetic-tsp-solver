@@ -130,6 +130,45 @@ const Tour& Population::selectParent() {
     return *bestInPool;
 }
 
+/**
+ * Creates a child tour by crossing over traits from two parents
+ * Crossover logic:
+ * 1. Select a random index
+ * 2. Copy cities from parent 1 up to that index
+ * 3. Fill remaining spots with cities from parent 2 (skip duplicates)
+ *
+ * @param parents Vector containing parent Tours (>2)
+ * @return Child Tour object
+ */
+Tour Population::crossoverParents(const vector<Tour>& parents) {
+    if (parents.size() < 2) {
+        return parents.empty() ? Tour() : parents[0];
+    }
+
+    const Tour& parent1 = parents[0];
+    const Tour& parent2 = parents[1];
+    Tour child;
+
+    int tourSize = parent1.getTourSize();
+
+    uniform_int_distribution<int> dist(0, tourSize - 1);
+    int crossoverIndex = dist(rng);
+
+    for (int i = 0; i <= crossoverIndex; ++i) {
+        child.addCity(parent1.getCity(i));
+    }
+
+    for (int i = 0; i < tourSize; ++i) {
+        City* cityToCheck = parent2.getCity(i);
+        if (!child.containsCity(cityToCheck)) {
+            child.addCity(cityToCheck);
+        }
+    }
+
+    child.calculateDistanceAndFitness()
+
+    return child;
+}
 
 
 
