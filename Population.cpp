@@ -57,6 +57,50 @@ tours.clear();
 
 }
 
+/**
+ * Executes one cycle of the genetic algorithm (one generation)
+ */
+void Population::evolveOneGeneration() {
+
+    // preparing the container for the next generation
+    std::vector<Tour> nextGeneration;
+    nextGeneration.reserve(POPULATION_SIZE);
+
+    // copying the top ranked tours
+    for (int i = 0; i < NUMBER_OF_ELITES; ++i) {
+        nextGeneration.push_back(std::move(tours[i]));
+    }
+
+        // fill the remaining slots with children
+    while (nextGeneration.size() < POPULATION_SIZE) {
+        std::vector<const Tour*> parents;
+        for (int i = 0; i < NUMBER_OF_PARENTS; ++i) {
+            parents.push_back(&selectParent());
+        }
+        // creating the child (the new tour)
+        Tour child = crossoverParents({parents.begin(), parents.end()});
+
+        // adding the child to the next generation
+        nextGeneration.push_back(std::move(child));
+    }
+
+    // updating the population with the new generation
+    tours = std::move(nextGeneration);
+
+    // apply mutation to a fraction of the non-elite tours
+    size_t toursToMutate = static_cast<size_t>(POPULATION_SIZE * MUTATE_TOUR_FRACTION);
+
+    // not mutating the elite
+    size_t startIndex = std::min((size_t)NUMBER_OF_ELITES, tours.size());
+
+    // Iterate over the tours that are candidates for mutation
+    for (size_t i = startIndex; i < startIndex + toursToMutate && i < tours.size(); ++i) {
+        mutateTour(tours[i]);
+    }
+        // finalize the generation
+        evaluateAll();
+
+}
 
 
 
