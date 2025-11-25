@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <random>
 
+using namespace std;
+
 /**
  * This file implements the core logic for the Genetic Algorithm
  * for the Travelling Salesman problem. Manages a collection of
@@ -18,7 +20,7 @@
  * Constructor
  * Initializes all constant parameters and the random number generator
  */
-Population::Population(std::vector<City*>& masterCityList,
+Population::Population(vector<City*>& masterCityList,
                        int populationSize,
                        int parentPoolSize,
                        int numOfParents,
@@ -33,7 +35,7 @@ Population::Population(std::vector<City*>& masterCityList,
       MUTATE_TOUR_FRACTION(mutateTourFraction),
       NUMBER_OF_ELITES(numOfElites),
       // Initialize the random number generator
-      rng(std::random_device{}()) {
+      rng(random_device{}()) {
 
     // Pre-allocate memory for the tours vector to avoid reallocations.
     tours.reserve(POPULATION_SIZE);
@@ -63,17 +65,17 @@ tours.clear();
 void Population::evolveOneGeneration() {
 
     // preparing the container for the next generation
-    std::vector<Tour> nextGeneration;
+    vector<Tour> nextGeneration;
     nextGeneration.reserve(POPULATION_SIZE);
 
     // copying the top ranked tours
     for (int i = 0; i < NUMBER_OF_ELITES; ++i) {
-        nextGeneration.push_back(std::move(tours[i]));
+        nextGeneration.push_back(move(tours[i]));
     }
 
         // fill the remaining slots with children
     while (nextGeneration.size() < POPULATION_SIZE) {
-        std::vector<const Tour*> parents;
+        vector<const Tour*> parents;
         for (int i = 0; i < NUMBER_OF_PARENTS; ++i) {
             parents.push_back(&selectParent());
         }
@@ -81,17 +83,17 @@ void Population::evolveOneGeneration() {
         Tour child = crossoverParents({parents.begin(), parents.end()});
 
         // adding the child to the next generation
-        nextGeneration.push_back(std::move(child));
+        nextGeneration.push_back(move(child));
     }
 
     // updating the population with the new generation
-    tours = std::move(nextGeneration);
+    tours = move(nextGeneration);
 
     // apply mutation to a fraction of the non-elite tours
     size_t toursToMutate = static_cast<size_t>(POPULATION_SIZE * MUTATE_TOUR_FRACTION);
 
     // not mutating the elite
-    size_t startIndex = std::min((size_t)NUMBER_OF_ELITES, tours.size());
+    size_t startIndex = min((size_t)NUMBER_OF_ELITES, tours.size());
 
     // Iterate over the tours that are candidates for mutation
     for (size_t i = startIndex; i < startIndex + toursToMutate && i < tours.size(); ++i) {
@@ -112,7 +114,7 @@ void Population::evolveOneGeneration() {
  */
 const Tour& Population::selectParent() {
     // picking random indices from the population
-    std::uniform_int_distribution<int> dist(0, POPULATION_SIZE-1);
+    uniform_int_distribution<int> dist(0, POPULATION_SIZE-1);
     // get the first candidate from the pool
     const Tour* bestInPool = &tours.at(dist(rng));
 
@@ -126,10 +128,10 @@ const Tour& Population::selectParent() {
     }
 
     return *bestInPool;
-
-
-
 }
+
+
+
 
 
 
