@@ -38,3 +38,34 @@ Population::Population(std::vector<City*>& masterCityList,
     // Pre-allocate memory for the tours vector to avoid reallocations.
     tours.reserve(POPULATION_SIZE);
 }
+
+/**
+ * Initializes the population with random tours
+ * Creates a new, randomly shuffled tour for every spot in the population
+ */
+void Population::initialize() {
+// clearing any existing tours
+tours.clear();
+
+    // loop to create the tours
+    for (int i = 0; i < POPULATION_SIZE; ++i) {
+        tours.emplace_back(masterCities);
+    }
+
+    // after initialization evaluate and sort the population
+    evaluateAll();
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
