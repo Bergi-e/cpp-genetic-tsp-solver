@@ -102,7 +102,34 @@ void Population::evolveOneGeneration() {
 
 }
 
+// Helper Functions
 
+/**
+ * Selects a parent
+ * a small subset of the population is selected, and the fittest
+ * one in the subset is selected as the parent
+ * @return
+ */
+const Tour& Population::selectParent() {
+    // picking random indices from the population
+    std::uniform_int_distribution<int> dist(0, POPULATION_SIZE-1);
+    // get the first candidate from the pool
+    const Tour* bestInPool = &tours.at(dist(rng));
+
+    // Compare with the rest of the pool members
+    for (int i = 1; i < PARENT_POOL_SIZE; ++i) {
+        const Tour* candidate = &tours.at(dist(rng));
+        // picking the tour with greater fitness.
+        if (candidate->getFitness() > bestInPool->getFitness()) {
+            bestInPool = candidate;
+        }
+    }
+
+    return *bestInPool;
+
+
+
+}
 
 
 
