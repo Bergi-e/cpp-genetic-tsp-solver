@@ -53,7 +53,6 @@ public:
                double mutateTourFraction = 0.25,
                int numOfElites = 1);
 
-    // Initialize the population
     /**
      * Initializes the population with random tours
      * Clears any existing tours and creates a new set of shuffled tours
