@@ -85,7 +85,6 @@ public:
      */
     double getBestNonEliteDistance() const;
 
-    // Num of tours in population
     /**
      * Gets current number of tours in the population
      * @return Size of the population as an int
