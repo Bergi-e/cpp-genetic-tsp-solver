@@ -227,7 +227,19 @@ void Population::evaluateAll() {
     });
 }
 
+/**
+ * Returns the best tour in the population (Elite)
+ * (Assumes evaluteAll was already called)
+ */
+Tour& Population::getElite() {
+    return tours.front();
+}
 
+/** Returns the distance of the best tour */
+double Population::getEliteDistance() const {
+    if (tours.empty()) return 0.0;
+    return tours.front().getTotalDistance();
+}
 
 
 
