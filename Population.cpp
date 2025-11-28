@@ -241,7 +241,29 @@ double Population::getEliteDistance() const {
     return tours.front().getTotalDistance();
 }
 
+/**
+ * Returns the distance of the best non-elite tour
+ * If NUMBER_OF_ELITES == 1, returns the distance
+ * of the tour at index 1
+ */
+double Population::getBestNonEliteDistance() const {
+    if (tours.size() > NUMBER_OF_ELITES) {
+        return tours[NUMBER_OF_ELITES].getTotalDistance();
+    } if (!tours.empty()) {
+        return tours.back().getTotalDistance();
+    }
+    return 0.0;
+}
 
+/** Returns the current size of the population */
+int Population::size() const {
+    return static_cast<int>(tours.size());
+}
+
+/** Returns the reference to the list of tours */
+const vector<Tour>& Population::getTours() const {
+    return tours;
+}
 
 
 
