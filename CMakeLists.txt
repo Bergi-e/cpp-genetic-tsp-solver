@@ -11,4 +11,5 @@ add_executable(assignment2template main.cpp
         Tour.cpp
         Population.cpp
         Population.hpp
-        SingletonFacade.cpp)
+        SingletonFacade.cpp
+        SingletonFacade.hpp)
