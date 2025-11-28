@@ -165,18 +165,18 @@ Tour Population::crossoverParents(const vector<Tour>& parents) {
         }
     }
 
-    child.calculateDistanceAndFitness()
+    child.calculateDistanceAndFitness();
 
     return child;
 }
 
 /**
- * Randomly mutates a tour by swapping adjacent cities.
+ * Randomly mutates a tour by swapping adjacent cities
  * Iterates through every city in the tour,
  * so if a random value is less than MUTATION_RATE, that
- * city is swapped with its neighbor.
+ * city is swapped with its neighbor
  *
- * @param tour The tour to mutate.
+ * @param tour The tour to mutate
  */
 void Population::mutateTour(Tour& tour)
 {
@@ -209,7 +209,23 @@ void Population::mutateTour(Tour& tour)
     }
 }
 
+/**
+ * Updates the fitness of all tours and sorts the population
+ * The fittest tour (shortest distance) will be at index 0
+ */
+void Population::evaluateAll() {
+    for (Tour& t : tours) {
+        t.calculateDistanceAndFitness();
+    }
 
+    // Higher fitness (1/distance) means a better tour
+    sort(tours.begin(),
+        tours.end(),
+        [](const Tour& a,
+                const Tour& b) {
+        return a.getFitness() > b.getFitness();
+    });
+}
 
 
 
