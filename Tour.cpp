@@ -183,29 +183,19 @@ void Tour::shuffleCities() {
  * @return a reference to the output stream
  */
 ostream& operator<<(ostream& os, const Tour& tour) {
-    // setting precision for floating point value totalDistance
-    os << "Distance: " << fixed << setprecision(2) << tour.totalDistance;
-
-    // only printing the path if there are actually cities in the TOur
-    if (!tour.tourCities.empty()) {
-        os << "       (";
-
-        for (size_t i = 0; i < tour.tourCities.size(); ++i) {
-            os << *(tour.tourCities[i]) << "->";
+    os << "(";
+    for (int i = 0; i < tour.getTourSize(); ++i) {
+        os << tour.getCity(i)->getName();
+        if (i < tour.getTourSize() - 1) {
+            os << "->";
         }
-
-        // printing the starting city again to show the loop
-        os << *(tour.tourCities.front()) << ")";
     }
 
-    // resetting ostream flags to default
-    os.unsetf(ios_base::floatfield);
-    // reset the precesion to default
-    os << setprecision(6);
+    os << "->" << tour.getCity(0)->getName();
 
-
+    os << ")";
     return os;
-    }
+}
 
 
 

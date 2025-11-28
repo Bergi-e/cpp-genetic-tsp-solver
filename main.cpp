@@ -6,9 +6,13 @@
 
 #include <iostream>
 
+#include "SingletonFacade.hpp"
+
 using namespace std;
 
 int main() {
-    cout << "Assignment 2, Hello, World!" << endl;
+    SingletonFacade& app = SingletonFacade::getInstance();
+    app.run();
+
     return 0;
 }
