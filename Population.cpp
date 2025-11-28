@@ -46,8 +46,8 @@ Population::Population(vector<City*>& masterCityList,
  * Creates a new, randomly shuffled tour for every spot in the population
  */
 void Population::initialize() {
-// clearing any existing tours
-tours.clear();
+    // clearing any existing tours
+    tours.clear();
 
     // loop to create the tours
     for (int i = 0; i < POPULATION_SIZE; ++i) {
@@ -56,7 +56,6 @@ tours.clear();
 
     // after initialization evaluate and sort the population
     evaluateAll();
-
 }
 
 /**
@@ -70,17 +69,24 @@ void Population::evolveOneGeneration() {
 
     // copying the top ranked tours
     for (int i = 0; i < NUMBER_OF_ELITES; ++i) {
-        nextGeneration.push_back(move(tours[i]));
+        if (i < static_cast<int>(tours.size())) {
+            nextGeneration.push_back(tours[i]); // Keep a copy, don't move if we need to read from 'tours' later (selection)
+        }
     }
 
-        // fill the remaining slots with children
-    while (nextGeneration.size() < POPULATION_SIZE) {
+    // fill the remaining slots with children
+    // FIX: cast .size() to int to avoid warning
+    while (static_cast<int>(nextGeneration.size()) < POPULATION_SIZE) {
         vector<const Tour*> parents;
+        parents.reserve(NUMBER_OF_PARENTS);
+
         for (int i = 0; i < NUMBER_OF_PARENTS; ++i) {
             parents.push_back(&selectParent());
         }
+
         // creating the child (the new tour)
-        Tour child = crossoverParents({parents.begin(), parents.end()});
+        // FIX: Pass the vector 'parents' directly. Do not use {begin, end} logic.
+        Tour child = crossoverParents(parents);
 
         // adding the child to the next generation
         nextGeneration.push_back(move(child));
@@ -93,15 +99,15 @@ void Population::evolveOneGeneration() {
     size_t toursToMutate = static_cast<size_t>(POPULATION_SIZE * MUTATE_TOUR_FRACTION);
 
     // not mutating the elite
-    size_t startIndex = min((size_t)NUMBER_OF_ELITES, tours.size());
+    size_t startIndex = static_cast<size_t>(NUMBER_OF_ELITES);
 
     // Iterate over the tours that are candidates for mutation
     for (size_t i = startIndex; i < startIndex + toursToMutate && i < tours.size(); ++i) {
         mutateTour(tours[i]);
     }
-        // finalize the generation
-        evaluateAll();
 
+    // finalize the generation
+    evaluateAll();
 }
 
 // Helper Functions
@@ -114,7 +120,8 @@ void Population::evolveOneGeneration() {
  */
 const Tour& Population::selectParent() {
     // picking random indices from the population
-    uniform_int_distribution<int> dist(0, POPULATION_SIZE-1);
+    uniform_int_distribution<int> dist(0, static_cast<int>(tours.size()) - 1);
+
     // get the first candidate from the pool
     const Tour* bestInPool = &tours.at(dist(rng));
 
@@ -137,16 +144,18 @@ const Tour& Population::selectParent() {
  * 2. Copy cities from parent 1 up to that index
  * 3. Fill remaining spots with cities from parent 2 (skip duplicates)
  *
- * @param parents Vector containing parent Tours (>2)
+ * @param parents Vector containing POINTERS to parent Tours (>2)
  * @return Child Tour object
  */
-Tour Population::crossoverParents(const vector<Tour>& parents) {
+Tour Population::crossoverParents(const vector<const Tour*>& parents) {
     if (parents.size() < 2) {
-        return parents.empty() ? Tour() : parents[0];
+        // Handle edge case: return empty or copy of first parent
+        return parents.empty() ? Tour() : *parents[0];
     }
 
-    const Tour& parent1 = parents[0];
-    const Tour& parent2 = parents[1];
+    // FIX: Dereference pointers to get the Tour objects
+    const Tour& parent1 = *parents[0];
+    const Tour& parent2 = *parents[1];
     Tour child;
 
     int tourSize = parent1.getTourSize();
@@ -247,9 +256,12 @@ double Population::getEliteDistance() const {
  * of the tour at index 1
  */
 double Population::getBestNonEliteDistance() const {
-    if (tours.size() > NUMBER_OF_ELITES) {
+    // FIX: cast .size() to int or compare with size_t
+    if (tours.size() > static_cast<size_t>(NUMBER_OF_ELITES)) {
         return tours[NUMBER_OF_ELITES].getTotalDistance();
-    } if (!tours.empty()) {
+    }
+
+    if (!tours.empty()) {
         return tours.back().getTotalDistance();
     }
     return 0.0;
@@ -264,8 +276,3 @@ int Population::size() const {
 const vector<Tour>& Population::getTours() const {
     return tours;
 }
-
-
-
-
-

@@ -6,7 +6,7 @@
 #define POPULATION_HPP
 
 #include <random>
-
+#include <vector>
 #include "Tour.hpp"
 
 using namespace std;
@@ -102,7 +102,8 @@ private:
     const Tour& selectParent();
 
     // Helper crossover
-    Tour crossoverParents(const vector<Tour>& parents);
+    // FIX: Changed signature to accept pointers to avoid copying and match usage in evolveOneGeneration
+    Tour crossoverParents(const vector<const Tour*>& parents);
 
     // Helper mutation
     void mutateTour(Tour& tour);

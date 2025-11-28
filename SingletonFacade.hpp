@@ -58,7 +58,7 @@ public:
      * Static method to get a single instance of the class
      * @return Reference to SingletonFacade instance
      */
-    static SingletonFacade* getInstance();
+    static SingletonFacade& getInstance();
 
     /** To prevent cloning */
     SingletonFacade(const SingletonFacade&) = delete;
