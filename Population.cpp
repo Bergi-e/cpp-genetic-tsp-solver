@@ -170,6 +170,44 @@ Tour Population::crossoverParents(const vector<Tour>& parents) {
     return child;
 }
 
+/**
+ * Randomly mutates a tour by swapping adjacent cities.
+ * Iterates through every city in the tour,
+ * so if a random value is less than MUTATION_RATE, that
+ * city is swapped with its neighbor.
+ *
+ * @param tour The tour to mutate.
+ */
+void Population::mutateTour(Tour& tour)
+{
+    int size = tour.getTourSize();
+    if (size < 2) return; // Cannot swap if less than 2 cities
+
+    uniform_real_distribution<double> dist(0.0, 1.0);
+
+    bool mutated = false;
+
+    for (int i = 0; i < size; ++i) {
+        if (dist(rng) < MUTATION_RATE) {
+            int neighborIndex = (i + 1) % size;
+
+            City* currentCity;
+            City* neighborCity;
+
+            currentCity = tour.getCity(i);
+            neighborCity = tour.getCity(neighborIndex);
+
+            tour.setCity(i, neighborCity);
+            tour.setCity(neighborIndex, currentCity);
+
+            mutated = true;
+        }
+    }
+
+    if (mutated) {
+        tour.calculateDistanceAndFitness();
+    }
+}
 
 
 
