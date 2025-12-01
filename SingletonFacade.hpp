@@ -11,7 +11,7 @@
 using namespace std;
 
 /** Algorithm constants */
-constexpr int NUMBER_OF_CITIES = 20;
+constexpr int NUMBER_OF_CITIES = 32;
 constexpr int POPULATION_SIZE = 500;
 constexpr double IMPROVEMENT_FACTOR = 2.0;
 constexpr int CITY_COORD_MAX = 1000;

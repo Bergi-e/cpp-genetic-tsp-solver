@@ -48,8 +48,6 @@ Tour::Tour(vector<City*>& masterCityList)
 
     // Calculating the distance and fitness of this new random route.
     calculateDistanceAndFitness();
-
-    // * these two methods logic still needs to be added into this file *
 }
 
         // getters
